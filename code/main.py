@@ -14,7 +14,7 @@ def CDA(n_fold):
  
     
     kf = KFold(n_splits = n_fold, shuffle = True)
-    model = GCN(args)
+    
     
     ave_acc = 0
     ave_prec = 0
@@ -29,6 +29,7 @@ def CDA(n_fold):
 
         
         for train_index, test_index in kf.split(cd_pairs):
+            model = GCN(args)
             c_dmatix,train_cd_pairs,test_cd_pairs = load_data.C_Dmatix(cd_pairs,train_index,test_index)
             dataset['c_d']=c_dmatix
             score, cir_fea, dis_fea = load_data.feature_representation(model, args, dataset)
